@@ -8,3 +8,6 @@ docs/_build/
 
 # Python virtual environments
 .venv/
+
+# Distribution artifacts are built and published by GitHub Actions
+/dist/

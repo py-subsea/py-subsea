@@ -17,6 +17,8 @@ from .oos_tools import OOSCurvature
 from .oos_tools import FFTSmoother
 from .oos_tools import GaussianSmoother
 from .upheaval_buckling_tools import PropType
+from . import viv_cf_tools
+from .viv_cf_tools import VIVCF
 
 # __all__ for explicit API exposure:
 __all__ = [
@@ -33,5 +35,7 @@ __all__ = [
     "OOSCurvature",
     "FFTSmoother",
     "GaussianSmoother",
-    "PropType"
+    "PropType",
+    "viv_cf_tools",
+    "VIVCF"
 ]

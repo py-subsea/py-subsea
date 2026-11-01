@@ -25,7 +25,19 @@ if errorlevel 9009 (
 
 if "%1" == "" goto help
 
+if /I "%1" == "html" (
+	%SPHINXBUILD% -M clean %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O%
+	if errorlevel 1 (
+		popd
+		exit /b 1
+	)
+)
+
 %SPHINXBUILD% -M %1 %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O%
+if errorlevel 1 (
+	popd
+	exit /b 1
+)
 goto end
 
 :help

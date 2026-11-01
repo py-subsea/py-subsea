@@ -5,6 +5,9 @@ scipy
 Sphinx
 pydata-sphinx-theme
 
+[docs:python_version < "3.11"]
+tomli
+
 [examples]
 pandas
 matplotlib

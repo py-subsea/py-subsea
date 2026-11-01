@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pysubsea"
-version = "0.1.9"
+version = "0.1.10"
 description = "Package for subsea pipelines and risers design in Python"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
@@ -28,7 +28,7 @@ Tracker = "https://github.com/py-subsea/py-subsea/issues"
 
 [project.optional-dependencies]
 examples = ["pandas", "matplotlib", "openpyxl"]
-docs = ["Sphinx", "pydata-sphinx-theme"]
+docs = ["Sphinx", "pydata-sphinx-theme", "tomli; python_version < '3.11'"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

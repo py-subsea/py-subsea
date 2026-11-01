@@ -1,12 +1,22 @@
-import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../src"))
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
+
+repository_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(repository_root / "src"))
+
+with (repository_root / "pyproject.toml").open("rb") as project_file:
+    project_metadata = tomllib.load(project_file)["project"]
 
 project = 'PySubsea'
 copyright = '2026, Subsea Energies'
 author = 'Subsea Energies'
-release = 'v0.1.9'
+version = project_metadata["version"]
+release = f"v{version}"
 
 extensions = [
     'sphinx.ext.todo',
@@ -30,6 +40,7 @@ autosummary_generate = True  # Automatically generate summary tables and stub fi
 html_theme = 'pydata_sphinx_theme'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+html_js_files = ['custom.js']
 
 html_sidebars = {
     "**": ["search-field", "sidebar-nav-bs"]  # Show the sidebar and search field everywhere
@@ -56,7 +67,7 @@ html_theme_options = {
     ],
     "footer_start": ["copyright"],      # Footer customization
     "logo": {
-        "image_light": "_static/logo.svg",
-        "image_dark": "_static/logo_dark.svg",
+        "image_light": "_static/logo.png",
+        "image_dark": "_static/logo.png",
     }
 }

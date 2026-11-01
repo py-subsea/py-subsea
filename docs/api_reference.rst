@@ -27,5 +27,6 @@ References
    upheaval_buckling_tools
    pipe_soil_interaction_tools
    pipe_soil_interaction_dynamic_tools
+   viv_cf_tools
    oos_tools
    abaquspy

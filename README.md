@@ -34,3 +34,17 @@ the documentation:
 ```powershell
 python -m pip install -e ".[examples,docs]"
 ```
+
+## Versioning and documentation builds
+
+Update only `project.version` in [pyproject.toml](pyproject.toml) when changing
+the release version. Package builds generate their metadata from it, and Sphinx
+reads it directly for the documentation version.
+
+After installing the documentation dependencies, rebuild the HTML from the
+`docs` directory with `.\make.bat html` on Windows or `make html` on Unix.
+These commands clean the previous documentation output first, removing obsolete
+pages. The GitHub Pages workflow also performs a clean build.
+
+Rebuild the package (or reinstall the editable checkout) to refresh generated
+package metadata after changing the version; do not edit `PKG-INFO` manually.

@@ -22,6 +22,118 @@ dl.function + dl.function {
 
 a.reference.external strong { font-weight: 700; }
 
+.bd-sidebar-primary,
+.bd-sidebar-primary .sidebar-header-items {
+  gap: 0;
+}
+
+.sidebar-primary-logo {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+.sidebar-primary-logo .navbar-brand {
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-primary-logo .logo__image {
+  width: 22px;
+  height: 22px;
+  max-height: none;
+}
+
+.sidebar-primary-search {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+.bd-sidebar-primary .sidebar-header-items__center {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+.bd-sidebar-primary .sidebar-primary-items__start {
+  border-top: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+.bd-sidebar-primary .sidebar-header-items__end {
+  padding-top: 6px;
+}
+
+.bd-sidebar-primary .sidebar-header-items__center .nav-link {
+  line-height: 1.25;
+}
+
+.bd-sidebar-primary .sidebar-header-items__center .nav-item:first-child > .nav-link {
+  padding-top: 0;
+}
+
+.bd-sidebar-primary .sidebar-header-items__center .nav-item:last-child > .nav-link {
+  padding-bottom: 0;
+}
+
+.bd-sidebar-primary .sidebar-primary-items__start > .sidebar-primary-item:last-child {
+  padding-bottom: 0;
+}
+
+.bd-sidebar-primary .sidebar-primary-items__start nav.bd-links > ul:last-child > li:last-child > a {
+  padding-bottom: 0;
+}
+
+.mobile-toc-close {
+  display: none;
+}
+
+.mobile-toc-close-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--pst-color-text-base);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mobile-toc-close-button:hover {
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+@media (max-width: 1199.98px) {
+  #pst-secondary-sidebar-modal.bd-sidebar-secondary {
+    width: 100vw;
+    max-width: none;
+    left: 0;
+    right: auto;
+    margin-left: 0;
+    margin-right: -100%;
+  }
+
+  #pst-secondary-sidebar-modal.bd-sidebar-secondary[open] {
+    margin-right: 0;
+  }
+
+  #pst-secondary-sidebar-modal .mobile-toc-close {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-bottom: 1rem;
+    background-color: var(--pst-color-background);
+  }
+}
+
 /* Increase total page width so center content doesn't get squeezed */
 @media (min-width: 1200px) {
   .bd-page-width {
@@ -79,6 +191,7 @@ word-break: break-word !important;
 .bd-sidebar-secondary .toc-h2.nav-item > .nav-link,
 .bd-sidebar-secondary .toc-h3.nav-item > .nav-link:is(
   [href="#input-parameters"],
+  [href="#correction-factors-and-onset-velocity"],
   [href^="#oos-"],
   [href="#lb-soil-input-parameters"],
   [href="#lb-oos-input-parameters"],

@@ -33,13 +33,18 @@ def run_doctests():
         ss.pipe_soil_interaction_dynamic_tools, verbose=False,
         optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS
     )
+    result7 = doctest.testmod(
+        ss.viv_cf_tools, verbose=False,
+        optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS
+    )
     total_attempted = (
         result1.attempted +
         result2.attempted +
         result3.attempted +
         result4.attempted +
         result5.attempted +
-        result6.attempted
+        result6.attempted +
+        result7.attempted
     )
     total_failed = (
         result1.failed +
@@ -47,7 +52,8 @@ def run_doctests():
         result3.failed +
         result4.failed +
         result5.failed +
-        result6.failed
+        result6.failed +
+        result7.failed
     )
     total_passed = total_attempted - total_failed
     print(

@@ -33,6 +33,7 @@ PySubsea currently includes the following modules:
 - :doc:`upheaval_buckling_tools`: Provides ``PropType`` for natural prop-type span length, lift-off force, and Euler buckling force calculations.
 - :doc:`pipe_soil_interaction_tools`: Provides ``PSI`` for vertical penetration resistance using undrained soil models and per-pipe shear strength profiles.
 - :doc:`pipe_soil_interaction_dynamic_tools`: Provides ``PSIDynamic`` for soil property lookup and horizontal and vertical dynamic soil stiffness calculations.
+- :doc:`viv_cf_tools`: Provides ``VIVCF`` for normal cross-flow VIV seabed and trench correction factors and onset velocity calculations using NumPy-broadcastable inputs.
 - :doc:`oos_tools`: Provides ``OOSDespiker``, ``OOSCurvature``, ``FFTSmoother``, ``OOSAnonymisation``, and ``GaussianSmoother`` for survey processing, despiking, geometry, smoothing, spectral analysis, and anonymisation.
 - ``abaquspy.py``: Includes the ``AbaqusSensitivity`` class for generating sensitivity files and automating input preparation for Abaqus finite element analysis.
 
