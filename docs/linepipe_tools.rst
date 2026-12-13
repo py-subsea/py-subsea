@@ -1,68 +1,76 @@
-Linepipe Tools
-==============
+Linepipe Tools API Reference
+============================
 
 .. currentmodule:: pysubsea.linepipe_tools
 
-Pipe Class
-----------
+For an introduction, see the :doc:`Linepipe Tools guide <linepipe_tools_guide>`.
+
+API reference
+-------------
+
+Pipe class
+~~~~~~~~~~
 
 .. autoclass:: pysubsea.linepipe_tools.Pipe
    :show-inheritance:
+
+.. _linepipe-input-parameters:
 
 Input Parameters
 ~~~~~~~~~~~~~~~~
 
 .. attribute:: Pipe.outer_diameter
 
-   Outer diameter input for the pipe, supplied as a scalar or array-like value
+   Steel outer diameter :math:`D_o`, supplied as a scalar or array-like value
    and stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.wall_thickness
 
-   Steel wall thickness of the pipe, supplied as a scalar or array-like input
+   Steel wall thickness :math:`t`, supplied as a scalar or array-like input
    and stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.corrosion_allowance
 
-   Corrosion allowance input for the pipe, supplied as a scalar or array-like
+   Corrosion allowance :math:`c`, supplied as a scalar or array-like
    value and stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.coating_thicknesses
 
-   Coating thickness input for the pipe, supplied as an array-like value and
-   stored as a NumPy array. Multiple layers are ordered from steel outward;
+   Coating layer thicknesses :math:`t_i`, supplied as an array-like value and
+   stored as a NumPy array. Layers are indexed by :math:`i` from steel outward;
    omitted values represent an uncoated pipe.
    Optional. Default value is an empty array.
 
 .. attribute:: Pipe.youngs_modulus
 
-   Young's modulus input for the pipe material, supplied as a scalar or
+   Young's modulus :math:`E`, supplied as a scalar or
    array-like value and stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.poisson_ratio
 
-   Poisson's ratio input for the pipe material, supplied as a scalar or
+   Poisson's ratio :math:`\nu`, supplied as a scalar or
    array-like value and stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.water_density
 
-   Water density input, supplied as a scalar or array-like value and stored as
+   Water density :math:`\rho_w`, supplied as a scalar or array-like value and stored as
    a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.content_density
 
-   Pipe~content density input, supplied as a scalar or array-like value and
+   Pipe-content density :math:`\rho_f`, supplied as a scalar or array-like value and
    stored as a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.steel_density
 
-   Steel density input, supplied as a scalar or array-like value and stored as
+   Steel density :math:`\rho_s`, supplied as a scalar or array-like value and stored as
    a NumPy array. Optional. Default value is 0.
 
 .. attribute:: Pipe.coating_densities
 
-   Coating density input, supplied as a scalar or array-like value and stored
-   as a NumPy array when provided. Optional. Default value is 0.
+   Coating layer densities :math:`\rho_{c,i}`, supplied as a scalar or
+   array-like value and stored as a NumPy array when provided. Layers are
+   indexed by :math:`i` from steel outward. Optional. Default value is 0.
 
 Diameter Outputs
 ~~~~~~~~~~~~~~~~

@@ -27,7 +27,7 @@ Current Modules in PySubsea
 
 PySubsea currently includes the following modules:
 
-- :doc:`linepipe_tools`: Provides ``Pipe`` for pipe geometry, material properties, stiffness, weights, masses, and specific mass ratios.
+- :doc:`linepipe_tools_guide` (:doc:`API reference <linepipe_tools>`): Provides ``Pipe`` for pipe geometry, material properties, stiffness, weights, masses, and specific mass ratios.
 - :doc:`limit_state_tools`: Provides ``MaterialStrength`` for temperature derating and material strength calculations, and ``LimitStates``.
 - :doc:`lateral_buckling_tools`: Provides ``LBSoilDistributions`` for friction factor fitting, ``LBOOSDistributions`` for OOS factor distributions, and ``LBForceDistributions`` for straight-section, route-curve, sleeper, and mixed-section buckling force distributions.
 - :doc:`upheaval_buckling_tools`: Provides ``PropType`` for natural prop-type span length, lift-off force, and Euler buckling force calculations.

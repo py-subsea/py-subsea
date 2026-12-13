@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pysubsea"
-version = "0.1.10"
+version = "0.1.11"
 description = "Package for subsea pipelines and risers design in Python"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
@@ -25,6 +25,7 @@ classifiers = [
 Documentation = "https://py-subsea.github.io/py-subsea/"
 Source = "https://github.com/py-subsea/py-subsea"
 Tracker = "https://github.com/py-subsea/py-subsea/issues"
+"Pipeline Studio" = "https://www.subseaenergies.com/pipeline-studio.html"
 
 [project.optional-dependencies]
 examples = ["pandas", "matplotlib", "openpyxl"]

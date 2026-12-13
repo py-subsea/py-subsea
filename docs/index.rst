@@ -76,5 +76,7 @@ Contents
 .. toctree::
    :maxdepth: 1
 
+   Home <self>
    getting_started
+   linepipe_tools_guide
    api_reference

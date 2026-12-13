@@ -13,6 +13,7 @@ Useful project links:
 * Documentation: https://py-subsea.github.io/py-subsea
 * Source code: https://github.com/py-subsea/py-subsea
 * Bug reports: https://github.com/py-subsea/py-subsea/issues
+* Pipeline Studio: https://www.subseaenergies.com/pipeline-studio.html
 
 ## Installation
 

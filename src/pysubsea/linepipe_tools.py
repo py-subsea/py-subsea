@@ -132,6 +132,15 @@ class Pipe: # pylint: disable=too-many-arguments
         corroded_wall_thickness : np.ndarray
             Corroded wall thickness of the pipe.
 
+        Equation
+        --------
+        .. math::
+
+           t_{\\mathrm{corr}} = t - c
+
+        where :math:`t` is the steel wall thickness and :math:`c` is the
+        corrosion allowance.
+
         Examples
         --------
         >>> wall_thickness = [0.0127, 0.0159]
@@ -153,6 +162,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         total_coating_thickness : np.ndarray
             Sum of the layer thicknesses per pipe.
+
+        Equation
+        --------
+        .. math::
+
+           t_c = \\sum_{i=1}^{n} t_i
+
+        where :math:`t_i` is the thickness of coating layer :math:`i` and
+        :math:`n` is the number of layers.
 
         Examples
         --------
@@ -179,6 +197,15 @@ class Pipe: # pylint: disable=too-many-arguments
         outer_diameter_to_wall_thickness_ratio : np.ndarray
             Outer diameter divided by wall thickness.
 
+        Equation
+        --------
+        .. math::
+
+           D_o / t
+
+        where :math:`D_o` is the steel outer diameter and :math:`t` is the
+        steel wall thickness.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -200,6 +227,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         mid_diameter : np.ndarray
             Mid diameter of the pipe.
+
+        Equation
+        --------
+        .. math::
+
+           D_m = D_o - t
+
+        where :math:`D_o` is the steel outer diameter and :math:`t` is the
+        steel wall thickness.
 
         Examples
         --------
@@ -223,6 +259,15 @@ class Pipe: # pylint: disable=too-many-arguments
         inner_diameter : np.ndarray
             Inner diameter of the pipe.
 
+        Equation
+        --------
+        .. math::
+
+           D_i = D_o - 2t
+
+        where :math:`D_o` is the steel outer diameter and :math:`t` is the
+        steel wall thickness.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -245,6 +290,14 @@ class Pipe: # pylint: disable=too-many-arguments
         outer_radius : np.ndarray
             Outer radius of the steel pipe.
 
+        Equation
+        --------
+        .. math::
+
+           r_o = D_o / 2
+
+        where :math:`D_o` is the steel outer diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -262,6 +315,14 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         mid_radius : np.ndarray
             Radius at the middle of the pipe wall.
+
+        Equation
+        --------
+        .. math::
+
+           r_m = D_m / 2
+
+        where :math:`D_m` is the steel mid-wall diameter.
 
         Examples
         --------
@@ -285,6 +346,14 @@ class Pipe: # pylint: disable=too-many-arguments
         inner_radius : np.ndarray
             Inner radius of the pipe.
 
+        Equation
+        --------
+        .. math::
+
+           r_i = D_i / 2
+
+        where :math:`D_i` is the steel inner diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -306,6 +375,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         total_outer_diameter : np.ndarray
             Total outer diameter of steel and coating.
+
+        Equation
+        --------
+        .. math::
+
+           D_{\\mathrm{tot}} = D_o + 2t_c
+
+        where :math:`D_o` is the steel outer diameter and :math:`t_c` is the
+        total radial coating thickness.
 
         Examples
         --------
@@ -332,6 +410,14 @@ class Pipe: # pylint: disable=too-many-arguments
         inner_area : np.ndarray
             Inner area of the pipe.
 
+        Equation
+        --------
+        .. math::
+
+           A_i = \\frac{\\pi}{4} D_i^2
+
+        where :math:`D_i` is the steel inner diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -354,6 +440,14 @@ class Pipe: # pylint: disable=too-many-arguments
         outer_area : np.ndarray
             Outer area of the pipe.
 
+        Equation
+        --------
+        .. math::
+
+           A_o = \\frac{\\pi}{4} D_o^2
+
+        where :math:`D_o` is the steel outer diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -373,6 +467,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         steel_area : np.ndarray
             Steel cross-sectional area.
+
+        Equation
+        --------
+        .. math::
+
+           A_s = A_o - A_i
+
+        where :math:`A_o` and :math:`A_i` are the areas enclosed by the steel
+        outer and inner diameters, respectively.
 
         Examples
         --------
@@ -395,6 +498,20 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         coating_areas : np.ndarray
             Areas ordered from steel outward, with a final layer axis.
+
+        Equation
+        --------
+        For coating layers ordered from steel outward:
+
+        .. math::
+
+           D_{c,i} = D_o + 2\\sum_{j=1}^{i} t_j
+
+           A_{c,i} = \\frac{\\pi}{4}
+           \\left(D_{c,i}^2 - (D_{c,i} - 2t_i)^2\\right)
+
+        where :math:`D_o` is the steel outer diameter, :math:`t_i` is the
+        thickness of layer :math:`i`, and :math:`D_{c,i}` is its outer diameter.
 
         Examples
         --------
@@ -433,6 +550,15 @@ class Pipe: # pylint: disable=too-many-arguments
         total_coating_area : np.ndarray
             Area between the coated and steel outer diameters per pipe.
 
+        Equation
+        --------
+        .. math::
+
+           A_c = \\frac{\\pi}{4}\\left(D_{\\mathrm{tot}}^2 - D_o^2\\right)
+
+        where :math:`D_{\\mathrm{tot}}` is the coated outer diameter and
+        :math:`D_o` is the steel outer diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -458,6 +584,14 @@ class Pipe: # pylint: disable=too-many-arguments
         total_outer_area : np.ndarray
             Outer area of steel and coating.
 
+        Equation
+        --------
+        .. math::
+
+           A_{\\mathrm{tot}} = \\frac{\\pi}{4} D_{\\mathrm{tot}}^2
+
+        where :math:`D_{\\mathrm{tot}}` is the coated outer diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -476,12 +610,23 @@ class Pipe: # pylint: disable=too-many-arguments
 
     def area_moment_inertia(self):
         """
-        Calculate the area moment inertia.
+        Calculate the second moment of area of the steel
+        pipe cross-section.
 
         Returns
         -------
         area_moment_inertia : np.ndarray
             Area moment inertia.
+
+        Equation
+        --------
+        .. math::
+
+           I = \\frac{\\pi}{64} \\left(D_o^4 - D_i^4\\right)
+
+        where :math:`D_o` and :math:`D_i` are the steel outer and inner
+        diameters, respectively. The moment is about either centroidal axis;
+        coating layers are neglected.
 
         Examples
         --------
@@ -505,6 +650,15 @@ class Pipe: # pylint: disable=too-many-arguments
         polar_moment_inertia : np.ndarray
             Polar moment of inertia of the pipe cross-section.
 
+        Equation
+        --------
+        .. math::
+
+           J = 2I
+
+        where :math:`I` is the steel area moment of inertia about a centroidal
+        axis. Coating layers are neglected.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -526,6 +680,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         axial_stiffness : np.ndarray
             Axial stiffness of the pipe.
+
+        Equation
+        --------
+        .. math::
+
+           K_a = E A_s
+
+        where :math:`E` is Young's modulus and :math:`A_s` is the steel
+        cross-sectional area. Coating layers are neglected.
 
         Examples
         --------
@@ -551,6 +714,14 @@ class Pipe: # pylint: disable=too-many-arguments
         bending_stiffness : np.ndarray
             Bending stiffness.
 
+        Equation
+        --------
+        .. math::
+
+           K_b = E I
+
+        where :math:`E` is Young's modulus and :math:`I` is the steel area
+        moment of inertia. Coating layers are neglected.
 
         Examples
         --------
@@ -576,6 +747,14 @@ class Pipe: # pylint: disable=too-many-arguments
         shear_modulus : np.ndarray
             Shear modulus of the material.
 
+        Equation
+        --------
+        .. math::
+
+           G = \\frac{E}{2(1 + \\nu)}
+
+        where :math:`E` is Young's modulus and :math:`\\nu` is Poisson's ratio.
+
         Examples
         --------
         >>> youngs_modulus = [207.0e+09, 207.0e+09]
@@ -597,6 +776,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         torsional_stiffness : np.ndarray
             Torsional stiffness of the pipe.
+
+        Equation
+        --------
+        .. math::
+
+           K_t = G J
+
+        where :math:`G` is the shear modulus and :math:`J` is the steel polar
+        moment of inertia. Coating layers are neglected.
 
         Examples
         --------
@@ -623,6 +811,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         section_modulus : np.ndarray
             Elastic section modulus of the pipe.
+
+        Equation
+        --------
+        .. math::
+
+           Z = \\frac{I}{r_m}
+
+        where :math:`I` is the steel area moment of inertia and :math:`r_m` is
+        the steel mid-wall radius.
 
         Examples
         --------
@@ -652,6 +849,17 @@ class Pipe: # pylint: disable=too-many-arguments
         ValueError
             If any pipe has zero coating area, or densities are missing,
             non-finite, negative, or incompatible with the coating shape.
+
+        Equation
+        --------
+        .. math::
+
+           \\rho_{c,\\mathrm{eq}} =
+           \\frac{\\sum_{i=1}^{n} \\rho_{c,i} A_{c,i}}{A_c}
+
+        where :math:`\\rho_{c,i}` and :math:`A_{c,i}` are the density and
+        cross-sectional area of coating layer :math:`i`, :math:`n` is the
+        number of layers, and :math:`A_c` is the total coating area.
 
         Examples
         --------
@@ -698,6 +906,15 @@ class Pipe: # pylint: disable=too-many-arguments
         steel_weight : np.ndarray
             Steel weight per unit length.
 
+        Equation
+        --------
+        .. math::
+
+           w_s = g \\rho_s A_s
+
+        where :math:`\\rho_s` is the steel density, :math:`A_s` is the steel
+        cross-sectional area, and :math:`g = 9.807` is gravitational acceleration.
+
         Examples
         --------
         >>> pipe = Pipe(
@@ -724,6 +941,16 @@ class Pipe: # pylint: disable=too-many-arguments
         ValueError
             If positive coating thicknesses were supplied without densities,
             or densities are non-finite, negative, or incompatible.
+
+        Equation
+        --------
+        .. math::
+
+           w_{c,i} = g \\rho_{c,i} A_{c,i}
+
+        where :math:`\\rho_{c,i}` and :math:`A_{c,i}` are the density and
+        cross-sectional area of coating layer :math:`i`, and :math:`g = 9.807`
+        is gravitational acceleration.
 
         Examples
         --------
@@ -771,6 +998,15 @@ class Pipe: # pylint: disable=too-many-arguments
             If positive coating thicknesses were supplied without densities,
             or densities are non-finite, negative, or incompatible.
 
+        Equation
+        --------
+        .. math::
+
+           w_c = \\sum_{i=1}^{n} w_{c,i}
+
+        where :math:`w_{c,i}` is the weight per unit length of coating layer
+        :math:`i` and :math:`n` is the number of layers.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -804,6 +1040,16 @@ class Pipe: # pylint: disable=too-many-arguments
         content_weight : np.ndarray
             Pipe-content weight per unit length.
 
+        Equation
+        --------
+        .. math::
+
+           w_f = g \\rho_f A_i
+
+        where :math:`\\rho_f` is the content density, :math:`A_i` is the area
+        enclosed by the steel inner diameter, and :math:`g = 9.807` is
+        gravitational acceleration.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -827,6 +1073,16 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         water_displaced_weight : np.ndarray
             Displaced-water weight per unit length.
+
+        Equation
+        --------
+        .. math::
+
+           w_d = g \\rho_w A_{\\mathrm{tot}}
+
+        where :math:`\\rho_w` is the water density, :math:`A_{\\mathrm{tot}}`
+        is the area enclosed by the coated outer diameter, and :math:`g = 9.807`
+        is gravitational acceleration.
 
         Examples
         --------
@@ -854,6 +1110,16 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         submerged_weight : np.ndarray
             Submerged weight per unit length.
+
+        Equation
+        --------
+        .. math::
+
+           w_{\\mathrm{sub}} = w_s + w_c + w_f - w_d
+
+        where :math:`w_s`, :math:`w_c`, :math:`w_f`, and :math:`w_d` are the
+        weights per unit length of steel, coating, contents, and displaced water,
+        respectively.
 
         Examples
         --------
@@ -900,6 +1166,16 @@ class Pipe: # pylint: disable=too-many-arguments
         mass : np.ndarray or np.float64
             Mass per unit length.
 
+        Equation
+        --------
+        .. math::
+
+           m = \\frac{w_s + w_c + w_f}{g}
+
+        where :math:`w_s`, :math:`w_c`, and :math:`w_f` are the weights per
+        unit length of steel, coating, and contents, respectively, and
+        :math:`g = 9.807` is gravitational acceleration.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -941,6 +1217,16 @@ class Pipe: # pylint: disable=too-many-arguments
         specific_mass : np.ndarray or np.float64
             Equivalent density.
 
+        Equation
+        --------
+        .. math::
+
+           \\rho_{\\mathrm{specific}} = \\frac{m}{A_{\\mathrm{tot}}}
+
+        where :math:`m` is the total mass per unit length and
+        :math:`A_{\\mathrm{tot}}` is the area enclosed by the coated outer
+        diameter.
+
         Examples
         --------
         >>> outer_diameter = [0.2731, 0.3239]
@@ -979,6 +1265,15 @@ class Pipe: # pylint: disable=too-many-arguments
         -------
         specific_mass_ratio : np.ndarray or np.float64
             Dimensionless mass ratio, one value per pipe.
+
+        Equation
+        --------
+        .. math::
+
+           R_m = \\frac{\\rho_{\\mathrm{specific}}}{\\rho_w}
+
+        where :math:`\\rho_{\\mathrm{specific}}` is the specific mass and
+        :math:`\\rho_w` is the water density.
 
         Examples
         --------

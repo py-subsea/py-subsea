@@ -23,7 +23,8 @@ extensions = [
     'sphinx.ext.viewcode',
     'sphinx.ext.autosummary',
     'sphinx.ext.autodoc',
-    'sphinx.ext.napoleon'
+    'sphinx.ext.napoleon',
+    'sphinx.ext.mathjax'
 ]
 
 templates_path = ['_templates']
@@ -32,6 +33,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 # Napoleon settings
 napoleon_google_docstring = False
 napoleon_numpy_docstring = True
+napoleon_custom_sections = [('Equation', 'notes_style')]
 autosummary_generate = True  # Automatically generate summary tables and stub files
 
 # -- Options for HTML output -------------------------------------------------
